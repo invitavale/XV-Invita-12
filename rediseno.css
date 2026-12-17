@@ -413,3 +413,26 @@
 /* el contenedor centra a sus hijos: el corte debe estirarse a todo el ancho */
 .r-torn { align-self: stretch; width: calc(100% + 4px); max-width: none; flex: 0 0 auto; }
 .r-dark, .r-photo-band, .r-portrait, .r-sec { align-self: stretch; width: auto; }
+
+/* v9 — foto del lugar (dirección), a todo el ancho de la tarjeta, sin borde */
+.r-dir-photo {
+    position: relative; overflow: hidden;
+    margin: 1rem -1.3rem 1.1rem;
+    aspect-ratio: 4 / 5;
+    opacity: 0; transform: translateY(26px);
+    transition: opacity .9s ease, transform .9s cubic-bezier(.2,.7,.2,1);
+}
+.r-dir-photo.in { opacity: 1; transform: none; }
+.r-dir-photo img {
+    position: absolute; left: 0; top: -8%;
+    width: 100%; height: 116%;
+    object-fit: cover; object-position: center;
+    display: block; will-change: transform;
+}
+
+/* v9 — portada con efecto al hacer scroll (se mueve más lento y se acerca un poco) */
+.hero-photo, .hero-photo-blur { will-change: transform; transform-origin: center 40%; }
+
+@media (prefers-reduced-motion: reduce) {
+    .r-dir-photo { opacity: 1; transform: none; transition: none; }
+}

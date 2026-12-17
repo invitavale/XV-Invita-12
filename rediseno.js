@@ -23,3 +23,52 @@
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', buildCalendar);
     else buildCalendar();
 })();
+
+/* v9 — efectos al hacer scroll: portada (parallax + zoom suave) y foto del lugar (parallax) */
+(function () {
+    'use strict';
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    function init() {
+        var hero = document.querySelector('.hero-section');
+        var heroImgs = hero ? hero.querySelectorAll('.hero-photo, .hero-photo-blur') : [];
+        var heroText = hero ? hero.querySelector('.hero-text') : null;
+        var dir = document.querySelector('.r-dir-photo');
+        var dirImg = dir ? dir.querySelector('img') : null;
+        var ticking = false;
+
+        if (dir && 'IntersectionObserver' in window) {
+            new IntersectionObserver(function (entries, obs) {
+                entries.forEach(function (e) {
+                    if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); }
+                });
+            }, { threshold: 0.15 }).observe(dir);
+        } else if (dir) { dir.classList.add('in'); }
+
+        function update() {
+            ticking = false;
+            var vh = window.innerHeight;
+            if (hero) {
+                var h = hero.offsetHeight || vh;
+                var y = Math.min(Math.max(window.scrollY, 0), h);
+                var p = y / h;
+                var t = 'translate3d(0,' + (y * 0.35).toFixed(1) + 'px,0) scale(' + (1 + p * 0.12).toFixed(4) + ')';
+                for (var i = 0; i < heroImgs.length; i++) heroImgs[i].style.transform = t;
+                if (heroText) heroText.style.opacity = (1 - p * 1.6).toFixed(3);
+            }
+            if (dirImg) {
+                var r = dir.getBoundingClientRect();
+                if (r.bottom > 0 && r.top < vh) {
+                    var q = (r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2); // -1..1
+                    dirImg.style.transform = 'translate3d(0,' + (q * 6).toFixed(2) + '%,0)';
+                }
+            }
+        }
+        function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+        window.addEventListener('scroll', onScroll, { passive: true });
+        window.addEventListener('resize', onScroll);
+        update();
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+    else init();
+})();
