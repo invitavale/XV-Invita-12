@@ -60,7 +60,7 @@
                 var r = dir.getBoundingClientRect();
                 if (r.bottom > 0 && r.top < vh) {
                     var q = (r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2); // -1..1
-                    dirImg.style.transform = 'translate3d(0,' + (q * 6).toFixed(2) + '%,0)';
+                    dirImg.style.transform = 'translate3d(0,' + (q * 14).toFixed(1) + 'px,0)';
                 }
             }
         }
