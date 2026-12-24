@@ -1,7 +1,7 @@
 /* Rediseño v56 — calendario "¡Agéndalo!" que marca el día de los XV */
 (function () {
     'use strict';
-    var YEAR = 2026, MONTH = 11, DAY = 20;   // mes empieza en 0: 11 = diciembre
+    var YEAR = 2027, MONTH = 11, DAY = 19;   // mes empieza en 0: 11 = diciembre
 
     function buildCalendar() {
         var grid = document.getElementById('rCalGrid');

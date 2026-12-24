@@ -271,7 +271,7 @@ function updateMusicIcon() {
 
 // Countdown
 function initializeCountdown() {
-    const targetDate = new Date('2026-12-20T16:00:00').getTime();
+    const targetDate = new Date(document.body.dataset.ivFecha) /* la fecha va en <body data-iv-fecha> */.getTime();
     
     function updateCountdown() {
         const now = new Date().getTime();
@@ -484,9 +484,6 @@ function closeGiftsModal(e) {
 }
 document.addEventListener('keydown', ev => { if (ev.key === 'Escape') closeGiftsModal(); });
 
-function confirmAttendance() {
-    window.open('https://docs.google.com/forms/d/e/1FAIpQLSd5L-s8Tl-NB-LVPgMBanpjb8LrRA0fNXRJ2WNmMoT4ozhP1A/viewform?usp=publish-editor', '_blank');
-}
 
 // Sistema de Toast
 function showToast(title, message) {

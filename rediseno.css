@@ -433,3 +433,21 @@
 @media (prefers-reduced-motion: reduce) {
     .r-dir-photo { opacity: 1; transform: none; transition: none; }
 }
+
+/* Nombre del invitado y confirmación (panel de Invitavale) */
+.pase[hidden] { display: none; }
+.pase p { margin: 0; }
+.pase h3 { margin: 0.35rem 0 0.5rem; line-height: 1.2; overflow-wrap: anywhere; }
+#iv-confirmar { width: 100%; box-sizing: border-box; }
+.pase { position: relative; width: min(340px, 88vw); margin: 1.8rem auto 2.4rem; font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; font-weight: 500; line-height: 1.4; color: #F6EEFB; text-align: center; }
+.pase-faroles { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; padding: 0 0.3rem; }
+.pase-faroles img { width: 62px; height: auto; filter: drop-shadow(0 0 16px rgba(255, 190, 110, 0.65)); animation: pase-flota 5s ease-in-out infinite alternate; }
+.pase-faroles img:nth-child(2) { width: 82px; animation-duration: 6.5s; }
+.pase-faroles img:nth-child(3) { width: 58px; animation-delay: -2s; }
+@keyframes pase-flota { from { transform: translateY(5px); } to { transform: translateY(-7px); } }
+@media (prefers-reduced-motion: reduce) { .pase-faroles img { animation: none; } }
+.pase h3 { font-family: 'Cinzel', serif; font-weight: 500; font-size: 1.7rem; letter-spacing: 0.02em; color: var(--oro-claro); }
+#iv-confirmar { --iv-acento: #6E4596; --iv-suave: var(--ink-soft); --iv-borde: rgba(180, 138, 78, 0.6); --iv-fondo: var(--paper-2); --iv-titulo: 'Cormorant Garamond', serif; max-width: 26rem; margin-top: 1.2rem; font-family: 'Cormorant Garamond', serif; font-size: 1.18rem; font-weight: 500; color: var(--ink); position: relative; z-index: 3; }
+#iv-confirmar .iv-h { color: var(--morado); font-weight: 600; }
+#iv-confirmar input[type=text], #iv-confirmar textarea { font-size: 1.12rem; }
+#iv-confirmar .iv-btn[data-x=si] { background: linear-gradient(180deg, #a87f43 0%, #8E6A35 60%, #7d5c2c 100%); border-color: #8E6A35; color: #FFF9EE; }
